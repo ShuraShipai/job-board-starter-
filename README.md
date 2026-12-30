@@ -31,6 +31,8 @@ A student can save a job from the list, see everything saved in a "Saved jobs"
 list on the same page, and remove one again. Saved jobs are kept on the server,
 so they are still there after a page reload or a server restart.
 
+![The job board with a Save button on each job, and the Saved jobs list below it](docs/saved-jobs.png)
+
 ### Run it
 
 ```
