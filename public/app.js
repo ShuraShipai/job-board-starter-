@@ -13,9 +13,10 @@ function jobLine(job) {
   return `${job.title} at ${job.company}, ${job.location}. Rs ${job.stipend.toLocaleString("en-IN")} a month.`;
 }
 
-function showSaved(jobs) {
+async function showSaved() {
+  const allJobs = await (await fetch("/api/jobs")).json();
   savedList.innerHTML = "";
-  const saved = savedIds.map((id) => jobs.find((j) => j.id === id)).filter(Boolean);
+  const saved = savedIds.map((id) => allJobs.find((j) => j.id === id)).filter(Boolean);
   if (saved.length === 0) {
     const li = document.createElement("li");
     li.className = "empty";
@@ -72,7 +73,7 @@ async function show(query = "") {
     list.append(li);
   }
 
-  showSaved(jobs);
+  showSaved();
 }
 
 search.addEventListener("input", () => show(search.value));
